@@ -1,0 +1,96 @@
+/* ===== Lana Wonka · Estudio Nail Art ===== */
+.nst{max-width:1240px;margin:0 auto;padding:60px 5% 70px}
+.nst-head{text-align:center;max-width:760px;margin:0 auto 26px}
+.nst-head .desc-p{color:#4a3a40;line-height:1.7}
+.nst button{font-family:Poppins,sans-serif;cursor:pointer}
+.nst button:disabled{opacity:.4;cursor:not-allowed}
+.nst-mini-title{font-weight:600;color:#2b2226;margin:0 0 10px;font-size:.95rem}
+.nst-mini-title span,.nst-label span{font-weight:400;color:#6b5a60;font-size:.82rem}
+/* Inspiraciones */
+.nst-presets{margin-bottom:22px}
+.nst-preset-row{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin}
+.nst-preset{flex:0 0 auto;display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 6px;border-radius:999px;border:1.5px solid #f2dbe0;background:#fff;color:#2b2226;font-size:.85rem;font-weight:500;transition:transform .2s,box-shadow .2s}
+.nst-preset:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(224,112,140,.2)}
+.nst-preset .pv{width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #f2dbe0}
+/* Distribución */
+.nst-wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:26px;align-items:start}
+.nst-stage,.nst-panel{min-width:0;background:#fff;border-radius:28px;border:1px solid #fce4e8;box-shadow:0 18px 50px rgba(224,112,140,.14);padding:18px}
+.nst-stage{position:sticky;top:90px}
+.nst-toolbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-bottom:12px}
+.nst-seg{display:inline-flex;flex-wrap:wrap;background:#fff5f6;border-radius:999px;padding:4px;gap:4px}
+.nst-seg button{min-height:40px;min-width:40px;padding:0 14px;border-radius:999px;border:0;background:transparent;color:#2b2226;font-size:.84rem;font-weight:500}
+.nst-seg button:hover{background:#ffe3ea}
+.nst-seg button[aria-pressed=true]{background:#8e2f4c;color:#fff}
+.nst-canvas-box{border-radius:22px;overflow:hidden;background:#fde6ec;border:1px solid #f7d6dc}
+#nstCanvas{display:block;width:100%;height:auto;aspect-ratio:600/620;touch-action:none;outline-offset:-4px}
+.nst-hint{font-size:.78rem;color:#5a4a50;margin:10px 4px 6px;line-height:1.55}
+.nst-hint kbd{background:#fff5f6;border:1px solid #f2dbe0;border-radius:6px;padding:0 5px;font-family:inherit;font-size:.75rem}
+.nst-nails{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.nst-nails button{flex:1 1 auto;min-height:40px;border-radius:12px;border:1.5px solid #f2dbe0;background:#fff;color:#2b2226;font-size:.82rem;font-weight:500}
+.nst-nails button[aria-pressed=true]{border-color:#8e2f4c;background:#fff0f3;color:#8e2f4c;font-weight:600}
+.nst-summary{background:#fff9f5;border:1px solid #f2e2ce;border-radius:16px;padding:12px 14px}
+.nst-summary h3,.nst-quote h3,.nst-saved-wrap h3{font-family:'Playfair Display',serif;font-size:1.1rem;margin:0 0 6px;color:#2b2226}
+.nst-summary p{font-size:.85rem;line-height:1.6;color:#3a2c31;margin:0}
+/* Panel */
+.nst-scope{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:14px;font-size:.86rem;font-weight:600;color:#2b2226}
+.nst-tabs{display:flex;gap:4px;border-bottom:2px solid #fce4e8;margin-bottom:14px;overflow-x:auto}
+.nst-tab{flex:1 0 auto;min-height:46px;padding:0 12px;border:0;background:transparent;color:#5a4a50;font-size:.86rem;font-weight:500;border-bottom:3px solid transparent;margin-bottom:-2px}
+.nst-tab[aria-selected=true]{color:#8e2f4c;border-bottom-color:#8e2f4c;font-weight:600}
+.nst-tabpanel{min-height:250px}
+.nst-label{display:block;font-weight:600;font-size:.88rem;color:#2b2226;margin:12px 0 8px}
+.nst-label output{color:#8e2f4c}
+.nst-grid{display:grid;gap:8px}
+.nst-shapes{grid-template-columns:repeat(3,1fr)}
+.nst-chips{grid-template-columns:repeat(2,1fr)}
+.nst-decos{grid-template-columns:repeat(3,1fr)}
+.nst-grid button{display:flex;align-items:center;gap:8px;min-height:46px;padding:6px 10px;border-radius:14px;border:1.5px solid #f2dbe0;background:#fff;color:#2b2226;font-size:.82rem;font-weight:500;text-align:left;transition:border-color .15s,background .15s}
+.nst-grid button:hover{border-color:#e0708c;background:#fff8fa}
+.nst-grid button[aria-pressed=true]{border-color:#8e2f4c;background:#fff0f3;box-shadow:inset 0 0 0 1px #8e2f4c;font-weight:600}
+.nst-shapes button{flex-direction:column;justify-content:center;text-align:center;padding:8px 4px}
+.nst-shapes svg{width:20px;height:34px;fill:#ffb7c5;stroke:#8e2f4c;stroke-width:1}
+.nst-chips .pv{flex:0 0 28px;height:28px;border-radius:9px;border:1px solid rgba(0,0,0,.08);text-align:center}
+.nst-decos span{font-size:1.15rem}
+input#nstLength{width:100%;accent-color:#8e2f4c;height:28px}
+.nst-range-labels{display:flex;justify-content:space-between;font-size:.72rem;color:#6b5a60;margin-top:-2px}
+.nst-skins{display:flex;gap:10px;flex-wrap:wrap}
+.nst-skins button{width:40px;height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px #e9d5d9}
+.nst-skins button[aria-pressed=true]{box-shadow:0 0 0 3px #8e2f4c}
+.nst-swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:8px}
+.nst-sw{width:100%;aspect-ratio:1;min-height:34px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #e9d5d9;padding:0}
+.nst-sw.light{box-shadow:0 0 0 1px #bfaab0}
+.nst-sw[aria-pressed=true]{box-shadow:0 0 0 3px #8e2f4c;transform:scale(1.06)}
+.nst-custom{display:flex;align-items:center;gap:10px;font-size:.82rem;color:#3a2c31;margin:10px 0 4px;cursor:pointer}
+.nst-custom input{width:44px;height:36px;border:1px solid #e9d5d9;border-radius:10px;padding:2px;background:#fff;cursor:pointer}
+.nst-link{margin-top:12px;background:none;border:0;color:#8e2f4c;font-weight:600;font-size:.84rem;text-decoration:underline;text-underline-offset:3px;min-height:40px;padding:0}
+.nst-small{font-size:.78rem;color:#5a4a50;line-height:1.55;margin:10px 0}
+.nst-deco-actions{display:flex;flex-wrap:wrap;gap:6px}
+.nst-mini{min-height:40px;padding:0 12px;border-radius:999px;border:1.5px solid #8e2f4c;background:#fff;color:#8e2f4c;font-size:.8rem;font-weight:600}
+.nst-mini:hover{background:#fff0f3}
+.nst-mini.ghost{border-color:#e9d5d9;color:#3a2c31;font-weight:500}
+/* Cotización y acciones */
+.nst-quote{margin-top:16px;background:#fff9f5;border:1px solid #f2e2ce;border-radius:18px;padding:14px}
+.nst-services{margin-bottom:8px}
+.nst-price{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0;font-size:.9rem;color:#2b2226}
+.nst-price strong{font-size:1.3rem;color:#8e2f4c}
+.nst-extra,.nst-note,.nst-tip{font-size:.8rem;line-height:1.55;color:#3a2c31;margin:4px 0}
+.nst-note{color:#5a4a50}
+.nst-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.nst-btn{min-height:48px;border-radius:999px;border:2px solid #8e2f4c;background:#fff;color:#8e2f4c;font-weight:600;font-size:.86rem;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 12px}
+.nst-btn:hover{background:#fff0f3}
+.nst-btn.main{grid-column:1/-1;background:#1f7a4d;border-color:#1f7a4d;color:#fff}
+.nst-btn.main:hover{background:#17603c}
+.nst-btn.ghost{border-color:#e9d5d9;color:#3a2c31}
+/* Guardados */
+.nst-saved-wrap{margin-top:30px}
+.nst-saved{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.nst-saved-card{background:#fff;border:1px solid #fce4e8;border-radius:18px;padding:10px;text-align:center}
+.nst-saved-card img{width:100%;height:auto;border-radius:12px;background:#fde6ec}
+.nst-saved-card p{font-size:.78rem;margin:6px 0;color:#3a2c31}
+.nst-saved-card div{display:flex;gap:6px;justify-content:center}
+.nst-empty{grid-column:1/-1;font-size:.85rem;color:#5a4a50}
+/* Accesibilidad */
+html.a11y-contrast .nst-seg button[aria-pressed=true],html.a11y-contrast .nst-grid button[aria-pressed=true]{background:#000!important;color:#fff!important}
+html.a11y-contrast .nst-btn.main{background:#000!important}
+@media (max-width:960px){.nst-wrap{grid-template-columns:minmax(0,1fr)}.nst-stage{position:static}}
+@media (max-width:480px){.nst{padding:40px 4% 50px}.nst-shapes{grid-template-columns:repeat(3,1fr)}.nst-chips{grid-template-columns:1fr 1fr}.nst-decos{grid-template-columns:repeat(2,1fr)}.nst-actions{grid-template-columns:1fr}.nst-toolbar{justify-content:center}}
+@media (prefers-reduced-motion:reduce){.nst-preset{transition:none}}

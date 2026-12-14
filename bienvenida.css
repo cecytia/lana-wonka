@@ -1,0 +1,65 @@
+/* ===== Lana Wonka · Bienvenida (eslogan, video, 3D, animación y audio) =====
+   Paleta y tipografía según el Manual de Identidad Visual.
+   Accesibilidad: WCAG 2.2 AA / ISO 9241-171 · Sostenibilidad: W3C WSG 1.0 */
+.lw-welcome{position:relative;overflow:hidden;background:linear-gradient(180deg,#fff9f5 0%,#fff5f6 100%);padding:110px 5% 70px}
+.lw-drip{position:absolute;top:0;left:0;width:100%;height:90px;pointer-events:none;z-index:0}
+.lw-drip path{fill:#f7d6dc}
+.lw-drip .lw-drip2{fill:#ffb7c5;opacity:.55}
+.lw-welcome-grid,.lw-3d-row{position:relative;z-index:1;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center}
+.lw-3d-row{margin-top:64px;grid-template-columns:1fr 1fr}
+.lw-welcome h1{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.1;color:#2b2226;margin:10px 0 6px}
+.lw-brand,.lw-slogan .w{font-family:'Playfair Display',serif;font-style:italic}
+.lw-brand{font-style:italic;color:#8e2f4c;display:inline-block}
+.lw-slogan{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(1.5rem,3.2vw,2.1rem);color:#8e2f4c;margin:6px 0 18px;position:relative;display:inline-block}
+.lw-slogan .w{display:inline-block;opacity:1}
+.lw-slogan::after{content:"";position:absolute;left:0;bottom:-6px;height:4px;width:100%;border-radius:4px;background:linear-gradient(90deg,#ffb7c5,#e0708c,#ffb7c5);transform-origin:left;animation:lwUnderline 1.4s .9s ease-out both}
+.lw-welcome-text p.lw-lead{font-size:1.02rem;line-height:1.7;color:#2b2226;max-width:52ch}
+.lw-cta{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 14px}
+.lw-btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid #8e2f4c;font-size:.95rem;cursor:pointer;font-family:Poppins,sans-serif}
+.lw-btn.main{background:#8e2f4c;color:#fff}
+.lw-btn.main:hover{background:#74233d}
+.lw-btn.ghost{background:#fff;color:#8e2f4c}
+.lw-btn.ghost:hover{background:#fff0f3}
+.lw-sound{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #e9d5d9;background:#fff;color:#2b2226;font:500 .85rem Poppins,sans-serif;cursor:pointer}
+.lw-sound[aria-pressed=true]{background:#2b2226;color:#fff;border-color:#2b2226}
+.lw-video-card{margin:0;background:#fff;border-radius:28px;padding:12px;box-shadow:0 18px 50px rgba(224,112,140,.22);border:1px solid #fce4e8;transform:rotate(-1deg)}
+.lw-video-card video{display:block;width:100%;height:auto;aspect-ratio:848/478;border-radius:20px;background:#f7d6dc}
+.lw-video-card figcaption{font-size:.85rem;color:#4a3a40;padding:10px 6px 2px}
+.lw-video-card details{margin-top:6px}
+.lw-video-card summary{cursor:pointer;font-weight:600;color:#8e2f4c;min-height:32px;display:inline-flex;align-items:center}
+.lw-3d-card{position:relative;background:radial-gradient(circle at 50% 40%,#fff 0%,#fff0f3 60%,#f7d6dc 100%);border-radius:32px;border:1px solid #fce4e8;height:min(62vh,440px);overflow:hidden;box-shadow:0 18px 50px rgba(224,112,140,.18)}
+.lw-3d-card model-viewer{width:100%;height:100%;--poster-color:transparent;background:transparent}
+.lw-3d-card .lw-3d-hint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.85);color:#4a3a40;font-size:.78rem;padding:6px 12px;border-radius:999px;pointer-events:none;white-space:nowrap}
+.lw-3d-fallback{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;text-align:center;padding:24px;gap:12px;color:#2b2226}
+.lw-3d-fallback img{width:140px;height:auto}
+.lw-3d-text h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.4vw,2.4rem);margin:8px 0 12px;color:#2b2226}
+.lw-3d-text p{line-height:1.7;color:#2b2226}
+.lw-3d-text ul{margin:14px 0 18px 20px;line-height:1.9;color:#2b2226}
+/* Animación: chispas flotantes y lluvia de sprinkles */
+.lw-sparkles{position:absolute;inset:0;pointer-events:none;z-index:0}
+.lw-sparkles span{position:absolute;width:14px;height:14px;opacity:.75;animation:lwTwinkle 3.2s ease-in-out infinite}
+.lw-sparkles span::before{content:"";position:absolute;inset:0;background:#e0708c;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.lw-sparkles span:nth-child(2n)::before{background:#ffb7c5}
+.lw-sparkles span:nth-child(3n)::before{background:#f2c46d}
+.lw-sprinkle{position:fixed;width:6px;height:16px;border-radius:4px;pointer-events:none;z-index:9500;animation:lwFall 1.3s cubic-bezier(.2,.6,.4,1) forwards}
+.lw-float{animation:lwFloat 5s ease-in-out infinite}
+.lw-wave{display:inline-block;animation:lwWave 2.4s ease-in-out 1s 2;transform-origin:70% 70%}
+/* Aparición al hacer scroll (solo si JS está activo) */
+html.lw-js .lw-reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+html.lw-js .lw-reveal.lw-in{opacity:1;transform:none}
+html.lw-js .lw-slogan .w{opacity:0;transform:translateY(12px);animation:lwWord .6s ease forwards}
+@keyframes lwUnderline{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes lwWord{to{opacity:1;transform:none}}
+@keyframes lwTwinkle{0%,100%{transform:scale(.6) rotate(0);opacity:.3}50%{transform:scale(1.15) rotate(45deg);opacity:.9}}
+@keyframes lwFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-10px) rotate(-1deg)}}
+@keyframes lwWave{0%,100%{transform:rotate(0)}20%{transform:rotate(14deg)}40%{transform:rotate(-8deg)}60%{transform:rotate(10deg)}}
+@keyframes lwFall{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rot))}}
+/* Movimiento reducido: el sistema o el botón de accesibilidad lo desactivan todo */
+@media (prefers-reduced-motion:reduce){html.lw-js .lw-reveal{opacity:1;transform:none}html.lw-js .lw-slogan .w{opacity:1;transform:none;animation:none}.lw-sparkles{display:none}.lw-float{animation:none}}
+html.a11y-motion .lw-reveal{opacity:1!important;transform:none!important}
+html.a11y-motion .lw-slogan .w{opacity:1!important;transform:none!important}
+html.a11y-motion .lw-sparkles{display:none}
+html.a11y-contrast .lw-welcome{background:#fff}
+html.a11y-contrast .lw-btn.main{background:#000!important;color:#fff!important;border-color:#000}
+html.a11y-contrast .lw-btn.ghost{background:#fff!important;color:#000!important;border-color:#000}
+@media (max-width:900px){.lw-welcome{padding:90px 5% 50px}.lw-welcome-grid,.lw-3d-row{grid-template-columns:1fr;gap:32px}.lw-3d-row{margin-top:44px}.lw-video-card{transform:none}}

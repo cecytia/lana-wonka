@@ -1,0 +1,30 @@
+/* ===== Lana Wonka · Tarjetas con íconos para Sostenibilidad y Normas ISO ===== */
+.lw-icards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;margin-top:18px}
+.lw-icard{background:#fff;border:1px solid #fce4e8;border-radius:22px;padding:22px 20px;box-shadow:0 10px 30px rgba(255,183,197,.18);display:flex;flex-direction:column;gap:8px;transition:transform .25s,box-shadow .25s}
+.lw-icard:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(224,112,140,.22)}
+.lw-icard h3{margin:4px 0 0;font:600 1.08rem Poppins,sans-serif;color:#2b2226}
+.lw-icard p{margin:0;color:#4a3a40;line-height:1.6;font-size:.94rem}
+.lw-ico{width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;background:#fff0f3;color:#8e2f4c;flex:0 0 54px}
+.lw-ico.g{background:#e9f6ee;color:#1f7a4a}
+.lw-ico.b{background:#eaf3fc;color:#235f9c}
+.lw-ico.v{background:#f3ecfb;color:#6b3fa0}
+.lw-ico.y{background:#fdf5e3;color:#8a5a00}
+/* Banda de resultados */
+.lw-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:26px 0 6px;background:linear-gradient(135deg,#fff0f3,#fff9f5);border:1px solid #fce4e8;border-radius:24px;padding:20px}
+.lw-stat{display:flex;align-items:center;gap:14px}
+.lw-stat strong{display:block;font:700 1.6rem 'Playfair Display',serif;color:#8e2f4c;line-height:1.1}
+.lw-stat span{font-size:.88rem;color:#4a3a40}
+/* Normas: tarjeta con sello del código */
+.lw-norm-group{margin-top:30px}
+.lw-norm-group>h3{display:flex;align-items:center;gap:10px;font:600 .8rem Poppins,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#7a4a5a;margin:0 0 12px}
+.lw-norm-group>h3::after{content:"";flex:1;height:1px;background:#f2dbe0}
+.lw-norms{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.lw-norm{background:#fff;border:1px solid #fce4e8;border-radius:22px;padding:20px;display:grid;grid-template-columns:54px 1fr;gap:4px 16px;align-items:start;box-shadow:0 10px 30px rgba(255,183,197,.15)}
+.lw-norm .lw-ico{grid-row:span 3}
+.lw-code{display:inline-block;width:max-content;background:#2b2226;color:#fff;font:600 .78rem Poppins,sans-serif;letter-spacing:.4px;padding:4px 10px;border-radius:999px}
+.lw-norm h4{margin:4px 0 2px;font:600 1rem Poppins,sans-serif;color:#2b2226}
+.lw-norm p{margin:0;font-size:.9rem;line-height:1.55;color:#4a3a40}
+.lw-norm p b{color:#8e2f4c;font-weight:600}
+@media (prefers-reduced-motion:reduce){.lw-icard{transition:none}.lw-icard:hover{transform:none}}
+html.a11y-contrast .lw-icard,html.a11y-contrast .lw-norm,html.a11y-contrast .lw-stats{border:2px solid #000;background:#fff}
+html.a11y-contrast .lw-ico{background:#000!important;color:#fff!important}

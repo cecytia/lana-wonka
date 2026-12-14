@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Probador Nail Art | Lana Wonka</title>
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <!-- Fuentes e Íconos -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="extras.css">
+    <link rel="stylesheet" href="nailstudio.css">
+<meta name="description" content="Diseña tu manicura en el probador de Nail Art"></head>
+<body class="subpage">
+<header class="header" id="mainHeader">
+        <div class="logo-container"><a href="index.html" aria-label="Lana Wonka, ir al inicio"><img src="img/logo.webp" alt="Lana Wonka Logo" class="logo-img logo-animated"></a></div>
+        <nav class="nav-menu" aria-label="Principal"><a href="index.html">Inicio</a><a href="servicios.html">Servicios</a><a href="probador-nail-art.html" class="active" aria-current="page">Probador Nail Art</a><a href="galeria.html">Galería</a><a href="precios.html">Precios</a><a href="experiencias.html">Experiencias</a><a href="contacto.html">Contacto</a></nav>
+        <div class="header-right"><a href="contacto.html" class="btn-primary">Reservar Cita</a>
+            <button class="icon-btn" type="button" aria-label="Abrir asistente virtual" onclick="var f=document.getElementById('lwChatFab');if(f)f.click()"><i class="fa-regular fa-comment-dots"></i></button></div>
+    </header>
+<main id="contenido" tabindex="-1">
+<section class="lw-pagehero" aria-label="Encabezado de página"><h1>Probador Nail Art</h1><p>Diseña tu uña con texturas, acabados y decoraciones; guárdala y cotízala en un clic.</p></section><section id="estudio-nailart" class="section nst" aria-labelledby="nstTitle">
+        <div class="nst-head">
+            <span class="section-label">ESTUDIO DE DISEÑO NAIL ART</span>
+            <h2 id="nstTitle" class="serif-title">Diseña tu uña en tiempo real</h2>
+            <p class="desc-p">Elige forma, largo, colores, diseño y acabado; luego toca la uña para colocar piedras y decoraciones. El diseño se aplica a todas tus uñas en el salón. Cuando te guste, guárdalo, descárgalo o mándalo por WhatsApp para cotizar.</p>
+        </div>
+
+        <div class="nst-presets" role="group" aria-labelledby="nstPresetsT">
+            <p id="nstPresetsT" class="nst-mini-title">✨ Inspiraciones Lana Wonka <span>(tócalas y personalízalas)</span></p>
+            <div class="nst-preset-row">
+                <button type="button" class="nst-preset" data-preset="french"><span class="pv" style="background:linear-gradient(0deg,#f2c4b8 62%,#fff 63%)"></span>French clásico</button>
+                <button type="button" class="nst-preset" data-preset="fresa"><span class="pv" style="background:radial-gradient(circle,#fff 22%,transparent 24%) 0 0/9px 9px,#ffb7c5"></span>Fresa con crema</button>
+                <button type="button" class="nst-preset" data-preset="chrome"><span class="pv" style="background:linear-gradient(120deg,#f7a8c4,#fff 40%,#f7a8c4 60%,#ffe3ee)"></span>Wonka chrome</button>
+                <button type="button" class="nst-preset" data-preset="boomer"><span class="pv" style="background:linear-gradient(0deg,#f4c3bb,#fff)"></span>Baby boomer</button>
+                <button type="button" class="nst-preset" data-preset="leopardo"><span class="pv" style="background:radial-gradient(circle,#5a2a32 25%,transparent 28%) 0 0/8px 8px,#f7d6dc"></span>Leopardo rosa</button>
+                <button type="button" class="nst-preset" data-preset="ojo"><span class="pv" style="background:linear-gradient(135deg,#3b2050 30%,#d9b8f0 50%,#3b2050 70%)"></span>Ojo de gato lila</button>
+                <button type="button" class="nst-preset" data-preset="aura"><span class="pv" style="background:radial-gradient(circle,#ffb7c5 30%,#e0aaff 80%)"></span>Aura de algodón</button>
+                <button type="button" class="nst-preset" data-preset="marmol"><span class="pv" style="background:linear-gradient(60deg,#fff 40%,#9a8f97 42%,#fff 46%,#fff 70%,#c9a44c 71%,#fff 73%)"></span>Mármol y oro</button>
+                <button type="button" class="nst-preset" data-preset="wonka"><span class="pv" style="background:linear-gradient(120deg,#ffb7c5,#e0aaff,#bde0fe,#ffe8a3)"></span>Dulce Wonka</button>
+            </div>
+        </div>
+
+        <div class="nst-wrap">
+            <!-- ===== Vista previa ===== -->
+            <div class="nst-stage">
+                <div class="nst-toolbar" role="toolbar" aria-label="Herramientas de la vista previa">
+                    
+                    <div class="nst-seg" role="group" aria-label="Qué pasa al tocar la uña">
+                        <button type="button" data-mode="colocar" aria-pressed="true"><i class="fa-solid fa-gem" aria-hidden="true"></i> Colocar</button>
+                        <button type="button" data-mode="mover" aria-pressed="false"><i class="fa-solid fa-arrow-pointer" aria-hidden="true"></i> Seleccionar</button>
+                    </div>
+                    <div class="nst-seg">
+                        <button type="button" id="nstUndo" disabled title="Deshacer (Ctrl+Z)"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Deshacer</button>
+                        <button type="button" id="nstRedo" disabled title="Rehacer (Ctrl+Y)"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Rehacer</button>
+                    </div>
+                </div>
+                <div class="nst-canvas-box">
+                    <canvas id="nstCanvas" width="600" height="620" tabindex="0" role="img" aria-label="Vista previa de tu diseño de uña"></canvas>
+                    <p id="nstNoCanvas" hidden>Tu navegador no puede mostrar el probador. Actualízalo o escríbenos por WhatsApp para diseñar juntas.</p>
+                </div>
+                <p class="nst-hint"><i class="fa-solid fa-hand-pointer" aria-hidden="true"></i> Toca la uña para colocar la decoración · arrástrala para moverla · doble clic para quitarla. Con teclado: <kbd>Enter</kbd> coloca, flechas mueven, <kbd>Supr</kbd> borra.</p>
+                
+                <div class="nst-summary">
+                    <h3>Tu diseño</h3>
+                    <p id="nstSummary"></p>
+                </div>
+            </div>
+
+            <!-- ===== Panel de controles ===== -->
+            <div class="nst-panel">
+                
+
+                <div class="nst-tabs" role="tablist" aria-label="Opciones de diseño">
+                    <button type="button" class="nst-tab" role="tab" id="t-forma" aria-controls="p-forma" aria-selected="true"><i class="fa-solid fa-scissors" aria-hidden="true"></i> Forma</button>
+                    <button type="button" class="nst-tab" role="tab" id="t-color" aria-controls="p-color" aria-selected="false" tabindex="-1"><i class="fa-solid fa-palette" aria-hidden="true"></i> Color</button>
+                    <button type="button" class="nst-tab" role="tab" id="t-diseno" aria-controls="p-diseno" aria-selected="false" tabindex="-1"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Diseño</button>
+                    <button type="button" class="nst-tab" role="tab" id="t-acabado" aria-controls="p-acabado" aria-selected="false" tabindex="-1"><i class="fa-solid fa-star" aria-hidden="true"></i> Acabado</button>
+                    <button type="button" class="nst-tab" role="tab" id="t-deco" aria-controls="p-deco" aria-selected="false" tabindex="-1"><i class="fa-solid fa-gem" aria-hidden="true"></i> Decorar</button>
+                </div>
+
+                <div class="nst-tabpanel" role="tabpanel" id="p-forma" aria-labelledby="t-forma">
+                    <p class="nst-label">Forma de la uña</p>
+                    <div class="nst-grid nst-shapes">
+                        <button type="button" data-shape="almendra"><svg viewBox="0 0 20 34" aria-hidden="true"><path d="M3 32Q10 35 17 32L17 15Q16 3 10 1Q4 3 3 15Z"/></svg>Almendra</button>
+                        <button type="button" data-shape="cuadrada"><svg viewBox="0 0 20 34" aria-hidden="true"><path d="M3 32Q10 35 17 32L17 3Q17 2 16 2L4 2Q3 2 3 3Z"/></svg>Cuadrada</button>
+                        <button type="button" data-shape="squoval"><svg viewBox="0 0 20 34" aria-hidden="true"><path d="M3 32Q10 35 17 32L17 7Q17 2 12 2L8 2Q3 2 3 7Z"/></svg>Squoval</button>
+                        <button type="button" data-shape="redonda"><svg viewBox="0 0 20 34" aria-hidden="true"><path d="M3 32Q10 35 17 32L17 9A7 7 0 0 0 3 9Z"/></svg>Redonda</button>
+                        <button type="button" data-shape="coffin"><svg viewBox="0 0 20 34" aria-hidden="true"><path d="M3 32Q10 35 17 32L17 20L14 2L6 2L3 20Z"/></svg>Coffin</button>
+                        <button type="button" data-shape="stiletto"><svg viewBox="0 0 20 34" aria-hidden="true"><path d="M3 32Q10 35 17 32L17 18Q15 7 10 0Q5 7 3 18Z"/></svg>Stiletto</button>
+                    </div>
+                    <label class="nst-label" for="nstLength">Largo: <output id="nstLengthOut" for="nstLength">Media</output></label>
+                    <input type="range" id="nstLength" min="1" max="4" step="1" value="2" aria-valuetext="Media">
+                    <div class="nst-range-labels" aria-hidden="true"><span>Corta</span><span>Media</span><span>Larga</span><span>Extra</span></div>
+                    <p class="nst-label">Tono de piel</p>
+                    <div class="nst-skins" role="group" aria-label="Tono de piel">
+                        <button type="button" data-skin="0" style="background:#f4d2bd" aria-label="Muy claro" title="Muy claro"></button>
+                        <button type="button" data-skin="1" style="background:#ecbf9f" aria-label="Claro" title="Claro"></button>
+                        <button type="button" data-skin="2" style="background:#d6a074" aria-label="Medio" title="Medio"></button>
+                        <button type="button" data-skin="3" style="background:#b97f55" aria-label="Moreno claro" title="Moreno claro"></button>
+                        <button type="button" data-skin="4" style="background:#8f5d3b" aria-label="Moreno" title="Moreno"></button>
+                        <button type="button" data-skin="5" style="background:#634029" aria-label="Oscuro" title="Oscuro"></button>
+                    </div>
+                </div>
+
+                <div class="nst-tabpanel" role="tabpanel" id="p-color" aria-labelledby="t-color" hidden>
+                    <p class="nst-label" id="nstSw1T">Color principal</p>
+                    <div class="nst-swatches" id="nstSw1" role="group" aria-labelledby="nstSw1T"></div>
+                    <label class="nst-custom"><input type="color" id="nstCustom1" value="#ffb7c5"> Elegir otro color principal</label>
+                    <p class="nst-label" id="nstSw2T">Color secundario <span>(French, ombré, lunares, rayas, etc.)</span></p>
+                    <div class="nst-swatches" id="nstSw2" role="group" aria-labelledby="nstSw2T"></div>
+                    <label class="nst-custom"><input type="color" id="nstCustom2" value="#fff9f5"> Elegir otro color secundario</label>
+                </div>
+
+                <div class="nst-tabpanel" role="tabpanel" id="p-diseno" aria-labelledby="t-diseno" hidden>
+                    <p class="nst-label">Diseño <span>(usa el color principal y el secundario)</span></p>
+                    <div class="nst-grid nst-chips">
+                        <button type="button" data-pattern="solido"><span class="pv" style="background:#ffb7c5"></span>Sólido</button>
+                        <button type="button" data-pattern="french"><span class="pv" style="background:linear-gradient(0deg,#f2c4b8 62%,#fff 63%)"></span>French</button>
+                        <button type="button" data-pattern="ombre"><span class="pv" style="background:linear-gradient(0deg,#fff9f5,#ffb7c5)"></span>Ombré / Baby boomer</button>
+                        <button type="button" data-pattern="aura"><span class="pv" style="background:radial-gradient(circle,#fff9f5 20%,#ffb7c5 75%)"></span>Aura</button>
+                        <button type="button" data-pattern="lunula"><span class="pv" style="background:radial-gradient(ellipse at 50% 100%,#fff9f5 40%,#ffb7c5 42%)"></span>Media luna</button>
+                        <button type="button" data-pattern="marmol"><span class="pv" style="background:linear-gradient(60deg,#ffb7c5 40%,#fff 42%,#ffb7c5 46%,#ffb7c5 70%,#fff 72%,#ffb7c5 74%)"></span>Mármol</button>
+                        <button type="button" data-pattern="polka"><span class="pv" style="background:radial-gradient(circle,#fff 24%,transparent 27%) 0 0/9px 9px,#ffb7c5"></span>Lunares</button>
+                        <button type="button" data-pattern="rayas"><span class="pv" style="background:repeating-linear-gradient(45deg,#ffb7c5 0 5px,#fff 5px 8px)"></span>Rayas</button>
+                        <button type="button" data-pattern="cuadros"><span class="pv" style="background:linear-gradient(90deg,rgba(255,255,255,.6) 50%,transparent 50%) 0 0/10px 10px,linear-gradient(0deg,rgba(255,255,255,.6) 50%,transparent 50%) 0 0/10px 10px,#ffb7c5"></span>Cuadros vichy</button>
+                        <button type="button" data-pattern="leopardo"><span class="pv" style="background:radial-gradient(circle,transparent 30%,#5a2a32 32%,#5a2a32 45%,transparent 48%) 0 0/10px 10px,#f7d6dc"></span>Animal print</button>
+                        <button type="button" data-pattern="corazones"><span class="pv" style="background:#ffb7c5;color:#fff;font-size:12px;line-height:28px">♥</span>Corazones</button>
+                        <button type="button" data-pattern="flores"><span class="pv" style="background:#ffb7c5;color:#fff;font-size:13px;line-height:28px">✿</span>Florecitas</button>
+                    </div>
+                    
+                </div>
+
+                <div class="nst-tabpanel" role="tabpanel" id="p-acabado" aria-labelledby="t-acabado" hidden>
+                    <p class="nst-label">Acabado y textura</p>
+                    <div class="nst-grid nst-chips">
+                        <button type="button" data-finish="brillante"><span class="pv" style="background:linear-gradient(100deg,#ffb7c5 20%,#fff 30%,#ffb7c5 40%)"></span>Brillante (gel)</button>
+                        <button type="button" data-finish="mate"><span class="pv" style="background:#f4b3c0"></span>Mate</button>
+                        <button type="button" data-finish="perlado"><span class="pv" style="background:linear-gradient(135deg,#ffb7c5,#fff 50%,#d6ecff)"></span>Perlado</button>
+                        <button type="button" data-finish="chrome"><span class="pv" style="background:linear-gradient(120deg,#c98ea0,#fff 35%,#b07a8c 55%,#fff 75%,#c98ea0)"></span>Chrome espejo</button>
+                        <button type="button" data-finish="ojo"><span class="pv" style="background:linear-gradient(135deg,#4a2a35 30%,#ffd6e0 50%,#4a2a35 70%)"></span>Ojo de gato</button>
+                        <button type="button" data-finish="holo"><span class="pv" style="background:linear-gradient(120deg,#ffb7f0,#b7e3ff,#c8ffd4,#fff3b0,#e0b7ff)"></span>Holográfico</button>
+                        <button type="button" data-finish="glitter"><span class="pv" style="background:radial-gradient(circle,#fff 15%,transparent 20%) 0 0/5px 5px,radial-gradient(circle,#f6d365 15%,transparent 20%) 2px 3px/6px 6px,#ffb7c5"></span>Glitter</button>
+                        <button type="button" data-finish="jelly"><span class="pv" style="background:linear-gradient(0deg,rgba(255,183,197,.55),rgba(255,183,197,.8)),#f3cdbf"></span>Jelly translúcido</button>
+                    </div>
+                </div>
+
+                <div class="nst-tabpanel" role="tabpanel" id="p-deco" aria-labelledby="t-deco" hidden>
+                    <p class="nst-label">Elige una decoración y toca la uña</p>
+                    <div class="nst-grid nst-decos">
+                        <button type="button" data-deco="diamante"><span aria-hidden="true">💎</span>Diamante</button>
+                        <button type="button" data-deco="perla"><span aria-hidden="true">⚪</span>Perla</button>
+                        <button type="button" data-deco="corazon"><span aria-hidden="true">🩷</span>Corazón</button>
+                        <button type="button" data-deco="estrella"><span aria-hidden="true">⭐</span>Estrella</button>
+                        <button type="button" data-deco="aro"><span aria-hidden="true">⭕</span>Aro</button>
+                        <button type="button" data-deco="mono"><span aria-hidden="true">🎀</span>Moño</button>
+                        <button type="button" data-deco="flor"><span aria-hidden="true">🌸</span>Flor 3D</button>
+                        <button type="button" data-deco="gota"><span aria-hidden="true">💧</span>Gota</button>
+                        <button type="button" data-deco="dulce"><span aria-hidden="true">🍬</span>Dulce Wonka</button>
+                    </div>
+                    <p class="nst-label">Tamaño</p>
+                    <div class="nst-seg" role="group" aria-label="Tamaño de la decoración">
+                        <button type="button" data-size="0" aria-pressed="false">Chica</button>
+                        <button type="button" data-size="1" aria-pressed="true">Mediana</button>
+                        <button type="button" data-size="2" aria-pressed="false">Grande</button>
+                    </div>
+                    <p class="nst-small">Si tienes una decoración seleccionada, el tamaño se le aplica a ella. Puedes poner hasta 14 por uña.</p>
+                    <div class="nst-deco-actions">
+                        <button type="button" class="nst-mini" id="nstPlace"><i class="fa-solid fa-plus" aria-hidden="true"></i> Colocar en el centro</button>
+                        <button type="button" class="nst-mini" id="nstRotate"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Girar seleccionada</button>
+                        <button type="button" class="nst-mini" id="nstRemove"><i class="fa-solid fa-xmark" aria-hidden="true"></i> Quitar seleccionada</button>
+                        
+                        <button type="button" class="nst-mini ghost" id="nstClearAll">Borrar decoraciones</button>
+                    </div>
+                </div>
+
+                <div class="nst-quote">
+                    <h3>Cotización rápida</h3>
+                    <div class="nst-seg nst-services" role="group" aria-label="Servicio">
+                        <button type="button" data-service="gelish" aria-pressed="false">Gelish</button>
+                        <button type="button" data-service="rubber" aria-pressed="true">Rubber</button>
+                        <button type="button" data-service="extension" aria-pressed="false">Extensión</button>
+                    </div>
+                    <div id="nstQuote"></div>
+                </div>
+
+                <div class="nst-actions">
+                    <button type="button" class="nst-btn main" id="nstWhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Cotizar por WhatsApp</button>
+                    <button type="button" class="nst-btn" id="nstShare"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Compartir imagen</button>
+                    <button type="button" class="nst-btn" id="nstDownload"><i class="fa-solid fa-download" aria-hidden="true"></i> Descargar imagen</button>
+                    <button type="button" class="nst-btn" id="nstSave"><i class="fa-regular fa-bookmark" aria-hidden="true"></i> Guardar diseño</button>
+                    <button type="button" class="nst-btn ghost" id="nstRandom"><i class="fa-solid fa-dice" aria-hidden="true"></i> Sorpréndeme</button>
+                    <button type="button" class="nst-btn ghost" id="nstReset"><i class="fa-solid fa-eraser" aria-hidden="true"></i> Empezar de nuevo</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="nst-saved-wrap">
+            <h3>Mis diseños guardados</h3>
+            <div id="nstSaved" class="nst-saved"></div>
+        </div>
+        <p id="nstLive" class="sr-only" role="status" aria-live="polite"></p>
+    </section>
+</main>
+<!-- 10. FOOTER CON REDES SOCIALES OFICIALES -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-info">
+                <img src="img/logo.webp" alt="Lana Wonka" class="footer-logo">
+                <p>Salón de Uñas, Pestañas y Estética Femenina en CDMX.</p>
+                <p><i class="fa-solid fa-location-dot"></i> Av. Té, Bramadero, Ramos Millán, Iztacalco, CDMX</p>
+                <p><i class="fa-regular fa-clock"></i> Martes a Sábado de 11:00 a.m. a 7:00 p.m.</p>
+            </div>
+            
+            <div class="footer-support">
+                <h3><i class="fa-solid fa-headset"></i> Asistencia Telefónica</h3>
+                <p class="phone-number">+52 56 3092 6271</p>
+                <a href="https://api.whatsapp.com/send?phone=525630926271&text=Hola%20Lana%20Wonka,%20quisiera%20agendar%20una%20cita" target="_blank" class="btn-whatsapp">
+                    <i class="fa-brands fa-whatsapp"></i> Reservar por WhatsApp
+                </a>
+                <div class="social-links-direct">
+                    <h4>Síguenos en Redes:</h4>
+                    <div class="social-buttons">
+                        <a href="https://www.facebook.com/people/Lana-Nails/61576335765783/?ref=PROFILE_EDIT_xav_ig_profile_page_web#" target="_blank" class="social-icon fb">
+                            <i class="fa-brands fa-facebook-f"></i> lana nails
+                        </a>
+                        <a href="https://www.instagram.com/lana_wonka" target="_blank" class="social-icon ig">
+                            <i class="fa-brands fa-instagram"></i> @Lana Wonka
+                        </a>
+                        <a href="https://www.tiktok.com/@lana_wonka" target="_blank" class="social-icon tt">
+                            <i class="fa-brands fa-tiktok"></i> @Lana Wonka
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <nav class="footer-extra" aria-label="Información del sitio"><a href="mapa-del-sitio.html">Mapa del sitio</a><a href="accesibilidad.html">Accesibilidad e inclusión</a><a href="artivive.html">Artivive</a><a href="ar-probador.html">Probador AR</a><a href="ar-3d.html">Helado 3D</a><a href="sostenibilidad.html">Sitio sostenible</a></nav>
+            <p>&copy; 2026 Lana Wonka. Proyecto de Diseño de Interfaces de Usuario - UPIICSA IPN.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+<script src="extras.js"></script>
+<script src="nailstudio.js"></script>
+</body>
+</html>

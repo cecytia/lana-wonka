@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Artivive | Lana Wonka</title><meta name="description" content="Escanea el póster de Lana Wonka con Artivive y míralo cobrar vida">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="extras.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></head><body>
+<header class="header" id="mainHeader">
+        <div class="logo-container"><a href="index.html" aria-label="Lana Wonka, ir al inicio"><img src="img/logo.webp" alt="Lana Wonka Logo" class="logo-img logo-animated"></a></div>
+        <nav class="nav-menu" aria-label="Principal"><a href="index.html">Inicio</a><a href="servicios.html">Servicios</a><a href="probador-nail-art.html">Probador Nail Art</a><a href="galeria.html">Galería</a><a href="precios.html">Precios</a><a href="experiencias.html" class="active" aria-current="page">Experiencias</a><a href="contacto.html">Contacto</a></nav>
+        <div class="header-right"><a href="contacto.html" class="btn-primary">Reservar Cita</a>
+            <button class="icon-btn" type="button" aria-label="Abrir asistente virtual" onclick="var f=document.getElementById('lwChatFab');if(f)f.click()"><i class="fa-regular fa-comment-dots"></i></button></div>
+    </header>
+<main id="contenido" class="lw-page">
+<h1>Artivive: el arte que cobra vida</h1><p class="lead">Nuestro póster es una experiencia de realidad aumentada. Escanéalo con la app gratuita Artivive y mira cómo el helado se derrite, brillan las chispas y flotan los corazones.</p>
+<div class="art-grid">
+<figure style="margin:0"><img src="img/artivive-poster.png" alt="Póster de Lana Wonka con el logotipo, el cono de helado derritiéndose y el lema Más bonita, más tú" width="540" height="675"><figcaption style="text-align:center;color:#555;margin-top:8px">Este es el póster que debes escanear</figcaption></figure>
+<figure style="margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#fff;border:1px solid #fce4e8;border-radius:24px;padding:28px 20px">
+<h2 style="margin:0 0 6px;font-size:1.4rem">Escanea el código QR</h2>
+<p style="color:#4a3a40;margin:0 0 16px">Ábrelo con la cámara de tu celular, permite la cámara y apunta al póster de al lado.</p>
+<div id="qr-webar" role="img" aria-label="Código QR que abre la experiencia Artivive de Lana Wonka" style="background:#fff;padding:14px;border-radius:16px;border:2px solid #f7d6dc;width:max-content"></div>
+<figcaption style="color:#555;margin-top:14px;font-size:.9rem">¿No puedes escanear? <a href="https://player.artivive.com/artworks/6b120290da91f80be6d8696a" target="_blank" rel="noopener">Abre la experiencia Artivive aquí</a>.</figcaption></figure></div>
+<h2>Pruébalo ahora en tu celular (WebAR)</h2>
+<p>No necesitas imprimir nada: abre el enlace, permite la cámara y apunta al póster que ves arriba. Al tocar el helado en 3D se abre WhatsApp para agendar tu cita.</p>
+<div><p><a class="btn-lw" href="https://player.artivive.com/artworks/6b120290da91f80be6d8696a" target="_blank" rel="noopener">Abrir experiencia WebAR</a></p><p style="color:#555;word-break:break-all">Enlace: <a href="https://player.artivive.com/artworks/6b120290da91f80be6d8696a" target="_blank" rel="noopener">https://player.artivive.com/artworks/6b120290da91f80be6d8696a</a></p><p style="color:#555">Incluye: helado 3D con giro suave y chispas de colores, corazones flotantes y la animación del póster.</p></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>try{new QRCode(document.getElementById('qr-webar'),{text:'https://player.artivive.com/artworks/6b120290da91f80be6d8696a',width:230,height:230,colorDark:'#2b2226',colorLight:'#ffffff'})}catch(e){document.getElementById('qr-webar').textContent='Usa el enlace de abajo.'}</script>
+<h2>Cómo verlo con la app Artivive</h2>
+<ol class="steps"><li>Descarga la app <a href="https://artivive.com/" target="_blank" rel="noopener">Artivive</a> en iOS o Android.</li><li>Abre el escáner y apunta al póster, en pantalla o impreso, con buena luz.</li><li>Mantén el dispositivo quieto unos segundos hasta que inicie la animación.</li></ol>
+<p><a class="btn-lw" href="img/artivive-poster.png" download="Lana-Wonka-poster-artivive.png">Descargar póster</a> <a class="btn-lw alt" href="ar-3d.html">Ver el helado en 3D</a> <a class="btn-lw alt" href="index.html#contacto">Reservar cita</a></p>
+<p style="color:#555">¿No puedes usar la cámara? La animación muestra gotas rosas que escurren del marco, chispas que destellan y corazones que suben flotando.</p></main><footer class="footer"><div class="footer-bottom"><div class="footer-extra"><a href="index.html">Inicio</a><a href="mapa-del-sitio.html">Mapa del sitio</a><a href="accesibilidad.html">Declaración de accesibilidad</a><a href="sostenibilidad.html">Sitio sostenible</a></div><p>&copy; 2026 Lana Wonka. Proyecto de Diseño de Interfaces de Usuario - UPIICSA IPN.</p></div></footer><script src="extras.js"></script></body></html>

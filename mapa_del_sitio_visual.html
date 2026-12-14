@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mapa del Sitio Visual — Jerarquía</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20,400,0,0" rel="stylesheet" />
+  <style>
+    :root {
+      --primary-pink: #ffb7c5;
+      --accent-pink: #ee8fa2;
+      --accent-pink-hover: #e2738a;
+      --btn-pink: #f7a8b8;
+      --soft-pink-bg: #fff5f6;
+      --card-pink-border: #fce4e8;
+      --cream: #fff9f5;
+      --dark-text: #2d2d2d;
+      --muted-text: #666666;
+      --label-pink: #b88691;
+      --dark-bg: #332d2c;
+      --footer-bg: #2b2625;
+      --white: #ffffff;
+      --shadow-soft: 0 10px 30px rgba(255, 183, 197, 0.22);
+      --shadow-card: 0 6px 20px rgba(255, 183, 197, 0.16);
+      --line-tree: #f0c2cc;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: var(--soft-pink-bg);
+      color: var(--dark-text);
+      padding: 36px 40px 44px;
+      width: 1280px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .material-symbols-rounded {
+      font-variation-settings: 'FILL' 0, 'wght' 450, 'GRAD' 0, 'opsz' 20;
+      font-size: 18px;
+      line-height: 1;
+      vertical-align: middle;
+    }
+
+    /* Header */
+    .diagram-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--card-pink-border);
+      margin-bottom: 32px;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      color: var(--label-pink);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .serif-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--dark-text);
+      line-height: 1.15;
+    }
+
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--white);
+      border: 1px solid var(--card-pink-border);
+      border-radius: 16px;
+      padding: 9px 16px;
+      font-size: 0.75rem;
+      color: var(--muted-text);
+      box-shadow: var(--shadow-card);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    .dot-page { background: var(--accent-pink); }
+    .dot-anchor { background: #d99b66; }
+    .dot-subpage { background: var(--dark-bg); }
+    .dot-float { background: #b88691; }
+      .dot-float {
+          background: #b88691;
+      }
+
+      /* Botón volver */
+      .btn-back {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          background: var(--btn-pink);
+          color: var(--white);
+          text-decoration: none;
+          font-size: 0.8rem;
+          font-weight: 600;
+          padding: 9px 18px;
+          border-radius: 999px;
+          margin-bottom: 14px;
+          box-shadow: var(--shadow-card);
+          transition: background 0.3s ease, transform 0.3s ease;
+      }
+
+          .btn-back:hover {
+              background: var(--accent-pink-hover);
+              transform: translateY(-2px);
+          }
+
+      /* Root Node (Inicio) */
+    /* Root Node (Inicio) */
+    .root-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .root-card {
+      background: linear-gradient(135deg, #ffffff 0%, #fff9fa 100%);
+      border: 2px solid var(--primary-pink);
+      border-radius: 24px;
+      padding: 22px 26px;
+      width: 580px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .root-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--card-pink-border);
+    }
+
+    .root-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .root-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: var(--accent-pink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      box-shadow: 0 6px 14px rgba(238, 143, 162, 0.35);
+    }
+
+    .root-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--dark-text);
+    }
+
+    .root-subtitle {
+      font-size: 0.72rem;
+      color: var(--label-pink);
+      font-weight: 500;
+    }
+
+    .file-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+
+    .file-pill-root {
+      background: var(--accent-pink);
+      color: var(--white);
+    }
+
+    .file-pill-page {
+      background: var(--card-pink-border);
+      color: #c75b73;
+    }
+
+    .file-pill-subpage {
+      background: var(--dark-bg);
+      color: var(--white);
+    }
+
+    .root-sections {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+
+    .root-sec-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--soft-pink-bg);
+      border: 1px solid var(--card-pink-border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--dark-text);
+    }
+
+    .root-sec-item code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.66rem;
+      color: #c75b73;
+      background: var(--white);
+      border: 1px solid var(--card-pink-border);
+      padding: 2px 6px;
+      border-radius: 8px;
+    }
+
+    /* Tree Connectors */
+    .stem-down {
+      width: 2px;
+      height: 28px;
+      background: var(--line-tree);
+    }
+
+    .branch-bar-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 24px;
+    }
+
+    .branch-bar {
+      position: absolute;
+      top: 0;
+      left: calc(100% / 12);
+      right: calc(100% / 12);
+      height: 2px;
+      background: var(--line-tree);
+    }
+
+    /* Primary Columns Grid (6 columns) */
+    .primary-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    .col-branch {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .col-branch::before {
+      content: '';
+      position: absolute;
+      top: -24px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 24px;
+      background: var(--line-tree);
+    }
+
+    /* Page Cards */
+    .node-card {
+      background: var(--white);
+      border: 1px solid var(--card-pink-border);
+      border-top: 4px solid var(--primary-pink);
+      border-radius: 20px;
+      padding: 15px 14px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .node-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .node-card.is-tool {
+      border-top-color: var(--accent-pink);
+      background: linear-gradient(180deg, #ffffff 0%, #fff9fa 100%);
+    }
+
+    .node-header {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .node-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dark-icon-circle {
+      width: 30px;
+      height: 30px;
+      background: var(--dark-bg);
+      color: var(--white);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .dark-icon-circle .material-symbols-rounded {
+      font-size: 16px;
+    }
+
+    .node-card.is-tool .dark-icon-circle {
+      background: var(--accent-pink);
+    }
+
+    .node-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--dark-text);
+      line-height: 1.2;
+    }
+
+    .node-children {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding-top: 9px;
+      border-top: 1px dashed var(--card-pink-border);
+    }
+
+    .child-item {
+      background: var(--soft-pink-bg);
+      border: 1px solid var(--card-pink-border);
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 0.74rem;
+      line-height: 1.4;
+      color: var(--muted-text);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .child-item strong {
+      color: var(--dark-text);
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
+
+    .child-item.is-subpage {
+      background: var(--cream);
+      border-color: #f4d2da;
+    }
+
+    .child-item.is-floating {
+      background: #fdf0f3;
+      border-color: var(--primary-pink);
+    }
+
+    .tag-mini {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.64rem;
+      padding: 2px 7px;
+      border-radius: 8px;
+      display: inline-block;
+      width: fit-content;
+    }
+
+    .tag-anchor {
+      background: #fff3e6;
+      color: #b56e2b;
+      border: 1px solid #f5dfc7;
+    }
+
+    .tag-subpage {
+      background: var(--dark-bg);
+      color: var(--white);
+    }
+
+    .tag-float {
+      background: var(--accent-pink);
+      color: var(--white);
+    }
+
+    .sub-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 2px;
+    }
+
+    .sub-chip {
+      font-size: 0.66rem;
+      font-weight: 500;
+      background: var(--white);
+      border: 1px solid var(--card-pink-border);
+      color: var(--dark-text);
+      padding: 2px 7px;
+      border-radius: 10px;
+    }
+
+    /* Footer Layer (dark footer styling matching CSS) */
+    .footer-layer {
+      margin-top: 30px;
+      background: var(--footer-bg);
+      color: var(--white);
+      border-radius: 20px;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: 0 10px 28px rgba(43, 38, 37, 0.16);
+    }
+
+    .footer-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: rgba(255, 183, 197, 0.16);
+      border: 1px solid rgba(255, 183, 197, 0.35);
+      color: var(--primary-pink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .footer-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .footer-sub {
+      font-size: 0.74rem;
+      color: #cbbec0;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-pill-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 183, 197, 0.25);
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-pill-card span.label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--white);
+    }
+
+    .footer-pill-card .file-pill-footer {
+      background: var(--btn-pink);
+      color: var(--white);
+    }
+  </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <!-- Header -->
+    <header class="diagram-header">
+        <div>
+            <a href="index.html" class="btn-back">
+                <span class="material-symbols-rounded">arrow_back</span>
+                Volver al inicio
+            </a>
+            <div class="section-label">Arquitectura de Información</div>
+            <h1 class="serif-title">Mapa del Sitio Visual (Jerarquía)</h1>
+        </div>
+        <div class="legend">
+            <div class="legend-item"><span class="dot dot-page"></span> Página (.html)</div>
+            <div class="legend-item"><span class="dot dot-anchor"></span> Sección (#ancla)</div>
+            <div class="legend-item"><span class="dot dot-subpage"></span> Subpágina / AR</div>
+            <div class="legend-item"><span class="dot dot-float"></span> Elemento flotante</div>
+        </div>
+    </header>
+    <!-- Root Node: Inicio -->
+    <div class="root-wrap">
+        <div class="root-card">
+            <div class="root-top">
+                <div class="root-title-group">
+                    <div class="root-icon">
+                        <span class="material-symbols-rounded">home</span>
+                    </div>
+                    <div>
+                        <div class="root-title">Inicio</div>
+                        <div class="root-subtitle">Página principal &amp; punto de entrada</div>
+                    </div>
+                </div>
+                <span class="file-pill file-pill-root">index.html</span>
+            </div>
+            <div class="root-sections">
+                <div class="root-sec-item">
+                    <span>Carrusel principal</span>
+                    <code>#inicio</code>
+                </div>
+                <div class="root-sec-item">
+                    <span>Bienvenida</span>
+                    <code>#bienvenida</code>
+                </div>
+                <div class="root-sec-item">
+                    <span>Explora el sitio</span>
+                    <code>Enlaces rápidos</code>
+                </div>
+                <div class="root-sec-item">
+                    <span>Testimonios</span>
+                    <code>Reseñas</code>
+                </div>
+            </div>
+        </div>
+
+        <div class="stem-down"></div>
+
+        <!-- Level 1 Branches -->
+        <div class="branch-bar-wrap">
+            <div class="branch-bar"></div>
+
+            <div class="primary-grid">
+
+                <!-- 1. Servicios -->
+                <div class="col-branch">
+                    <div class="node-card">
+                        <div class="node-header">
+                            <div class="node-title-row">
+                                <div class="dark-icon-circle"><span class="material-symbols-rounded">spa</span></div>
+                                <div class="node-title">Servicios</div>
+                            </div>
+                            <span class="file-pill file-pill-page">servicios.html</span>
+                        </div>
+                        <div class="node-children">
+                            <div class="child-item">
+                                <strong>Catálogo de servicios</strong>
+                                <div class="sub-chips">
+                                    <span class="sub-chip">Manicure</span>
+                                    <span class="sub-chip">Pedicure</span>
+                                    <span class="sub-chip">Uñas Acrílicas</span>
+                                    <span class="sub-chip">Nail Art</span>
+                                </div>
+                            </div>
+                            <div class="child-item">
+                                <strong>Tarifas Base</strong>
+                                <div class="sub-chips">
+                                    <span class="sub-chip">Gelish</span>
+                                    <span class="sub-chip">Rubber</span>
+                                    <span class="sub-chip">Extensión</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Probador Nail Art -->
+                <div class="col-branch">
+                    <div class="node-card is-tool">
+                        <div class="node-header">
+                            <div class="node-title-row">
+                                <div class="dark-icon-circle"><span class="material-symbols-rounded">palette</span></div>
+                                <div class="node-title">Probador Nail Art</div>
+                            </div>
+                            <span class="file-pill file-pill-subpage">probador-nail-art.html</span>
+                        </div>
+                        <div class="node-children">
+                            <div class="child-item is-subpage">
+                                <strong>Estudio interactivo</strong>
+                                <span>Personalizador de color, forma y gemas en tiempo real</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Galería -->
+                <div class="col-branch">
+                    <div class="node-card">
+                        <div class="node-header">
+                            <div class="node-title-row">
+                                <div class="dark-icon-circle"><span class="material-symbols-rounded">photo_library</span></div>
+                                <div class="node-title">Galería</div>
+                            </div>
+                            <span class="file-pill file-pill-page">galeria.html</span>
+                        </div>
+                        <div class="node-children">
+                            <div class="child-item">
+                                <strong>Colección</strong>
+                                <div class="sub-chips">
+                                    <span class="sub-chip">Uñas</span>
+                                    <span class="sub-chip">Pestañas</span>
+                                    <span class="sub-chip">Cabello</span>
+                                </div>
+                            </div>
+                            <div class="child-item">
+                                <strong>Viaje Virtual 360°</strong>
+                                <span class="tag-mini tag-anchor">#tour360</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Precios -->
+                <div class="col-branch">
+                    <div class="node-card">
+                        <div class="node-header">
+                            <div class="node-title-row">
+                                <div class="dark-icon-circle"><span class="material-symbols-rounded">payments</span></div>
+                                <div class="node-title">Precios</div>
+                            </div>
+                            <span class="file-pill file-pill-page">precios.html</span>
+                        </div>
+                        <div class="node-children">
+                            <div class="child-item">
+                                <strong>Planes disponibles</strong>
+                                <div class="sub-chips">
+                                    <span class="sub-chip">Básico</span>
+                                    <span class="sub-chip">Premium</span>
+                                    <span class="sub-chip">Deluxe</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. Experiencias -->
+                <div class="col-branch">
+                    <div class="node-card">
+                        <div class="node-header">
+                            <div class="node-title-row">
+                                <div class="dark-icon-circle"><span class="material-symbols-rounded">view_in_ar</span></div>
+                                <div class="node-title">Experiencias</div>
+                            </div>
+                            <span class="file-pill file-pill-page">experiencias.html</span>
+                        </div>
+                        <div class="node-children">
+                            <div class="child-item is-subpage">
+                                <strong>Probador de uñas AR</strong>
+                                <span class="tag-mini tag-subpage">ar-probador.html</span>
+                            </div>
+                            <div class="child-item is-subpage">
+                                <strong>Artivive</strong>
+                                <span class="tag-mini tag-subpage">artivive.html</span>
+                            </div>
+                            <div class="child-item is-subpage">
+                                <strong>Helado 3D</strong>
+                                <span class="tag-mini tag-subpage">ar-3d.html</span>
+                            </div>
+                            <div class="child-item is-floating">
+                                <strong>Asistente Virtual</strong>
+                                <span class="tag-mini tag-float">Botón flotante</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. Contacto -->
+                <div class="col-branch">
+                    <div class="node-card">
+                        <div class="node-header">
+                            <div class="node-title-row">
+                                <div class="dark-icon-circle"><span class="material-symbols-rounded">call</span></div>
+                                <div class="node-title">Contacto</div>
+                            </div>
+                            <span class="file-pill file-pill-page">contacto.html</span>
+                        </div>
+                        <div class="node-children">
+                            <div class="child-item">
+                                <strong>Formulario a WhatsApp</strong>
+                                <span>Reserva y contacto directo</span>
+                            </div>
+                            <div class="child-item">
+                                <strong>Mapa de Google Maps</strong>
+                                <span>Ubicación del estudio</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

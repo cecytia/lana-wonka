@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Probador AR | Lana Wonka</title><meta name="description" content="Prueba colores de uñas con realidad aumentada usando la cámara">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="extras.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></head><body>
+<header class="header" id="mainHeader">
+        <div class="logo-container"><a href="index.html" aria-label="Lana Wonka, ir al inicio"><img src="img/logo.webp" alt="Lana Wonka Logo" class="logo-img logo-animated"></a></div>
+        <nav class="nav-menu" aria-label="Principal"><a href="index.html">Inicio</a><a href="servicios.html">Servicios</a><a href="probador-nail-art.html">Probador Nail Art</a><a href="galeria.html">Galería</a><a href="precios.html">Precios</a><a href="experiencias.html" class="active" aria-current="page">Experiencias</a><a href="contacto.html">Contacto</a></nav>
+        <div class="header-right"><a href="contacto.html" class="btn-primary">Reservar Cita</a>
+            <button class="icon-btn" type="button" aria-label="Abrir asistente virtual" onclick="var f=document.getElementById('lwChatFab');if(f)f.click()"><i class="fa-regular fa-comment-dots"></i></button></div>
+    </header>
+<main id="contenido" class="lw-page">
+<h1>Probador de uñas con realidad aumentada</h1><p class="lead">Muestra tu mano a la cámara y prueba colores, formas y piedras en tiempo real. La cámara se procesa en tu dispositivo: no se graba ni se envía nada.</p>
+<div class="ar-stage" id="stage"><video id="cam" playsinline muted aria-hidden="true"></video><canvas id="ov" aria-label="Vista de la cámara con las uñas pintadas"></canvas><div class="ar-msg" id="msg" role="status">Pulsa «Activar cámara» y acerca tu mano.</div></div>
+<div class="ar-tools" role="group" aria-label="Color de esmalte" id="sws"></div>
+<div class="ar-tools" role="group" aria-label="Efecto"><button class="btn-lw alt" data-fx="solido" aria-pressed="true">Sólido</button><button class="btn-lw alt" data-fx="french" aria-pressed="false">French</button><button class="btn-lw alt" data-fx="glitter" aria-pressed="false">Glitter</button><button class="btn-lw alt" data-fx="gema" aria-pressed="false">Con piedra</button></div>
+<div class="ar-tools"><button class="btn-lw" id="go">Activar cámara</button><button class="btn-lw alt" id="snap" disabled>Guardar foto</button><a class="btn-lw alt" href="index.html#estudio-nailart">Probar sin cámara</a><a class="btn-lw alt" href="index.html#contacto">Cotizar mi diseño</a></div>
+<p style="color:#555">Consejo: usa buena luz y deja ver tus dedos completos. Funciona mejor en Chrome o Safari actualizados.</p>
+<script src="ar.js"></script></main><footer class="footer"><div class="footer-bottom"><div class="footer-extra"><a href="index.html">Inicio</a><a href="mapa-del-sitio.html">Mapa del sitio</a><a href="accesibilidad.html">Declaración de accesibilidad</a><a href="sostenibilidad.html">Sitio sostenible</a></div><p>&copy; 2026 Lana Wonka. Proyecto de Diseño de Interfaces de Usuario - UPIICSA IPN.</p></div></footer><script src="extras.js"></script></body></html>

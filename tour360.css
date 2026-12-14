@@ -1,0 +1,66 @@
+/* ===== Lana Wonka · Recorrido virtual 360° (visor propio con Pannellum) =====
+   WCAG 2.2 AA / ISO 9241-171: controles con teclado, sin movimiento automático,
+   alternativa en texto. W3C WSG: el visor se descarga solo al llegar a la sección. */
+.lw-tour{background:radial-gradient(circle at 15% 10%,#4a2f3a 0%,#2b2226 55%,#231c1f 100%);color:#fff;padding:72px 5% 64px;position:relative;overflow:hidden}
+.lw-tour::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(255,183,197,.12) 1px,transparent 1.5px) 0 0/22px 22px;pointer-events:none}
+.lw-tour-in{position:relative;max-width:1240px;margin:0 auto}
+.lw-tour-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px 32px;margin-bottom:22px}
+.lw-tour-head .lbl{font-size:.75rem;letter-spacing:1.6px;font-weight:600;color:#ffb7c5;text-transform:uppercase}
+.lw-tour-head h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,4.4vw,3rem);margin:6px 0 8px;color:#fff}
+.lw-tour-head h2 em{color:#ffb7c5}
+.lw-tour-head p{color:#eadde1;max-width:60ch;line-height:1.65;margin:0}
+.lw-tour-actions{display:flex;flex-wrap:wrap;gap:10px}
+.lw-tbtn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:2px solid #ffb7c5;background:transparent;color:#fff;font:600 .9rem Poppins,sans-serif;cursor:pointer;text-decoration:none}
+.lw-tbtn:hover{background:rgba(255,183,197,.15)}
+.lw-tbtn.main{background:#ffb7c5;color:#2b2226;border-color:#ffb7c5}
+.lw-tbtn.main:hover{background:#ffc9d4}
+.lw-tbtn[aria-pressed=true]{background:#fff;color:#8e2f4c;border-color:#fff}
+.lw-tour-stage{display:grid;grid-template-columns:1fr 250px;gap:18px;align-items:stretch}
+.lw-tour-box{position:relative;border-radius:26px;overflow:hidden;background:#111 center/cover no-repeat;min-height:min(62vh,520px);box-shadow:0 24px 60px rgba(0,0,0,.45);border:1px solid rgba(255,183,197,.35)}
+.lw-tour-box:fullscreen{border-radius:0;border:0}
+#lwPano{position:absolute;inset:0}
+#lwPano:focus-visible{outline:3px solid #ffb7c5;outline-offset:-3px}
+.lw-tour-start{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:linear-gradient(180deg,rgba(43,34,38,.15),rgba(43,34,38,.55));z-index:5;text-align:center;padding:20px}
+.lw-tour-start p{margin:0;font-weight:500;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.lw-tour-card{position:absolute;left:16px;bottom:16px;z-index:4;max-width:min(360px,calc(100% - 32px));background:rgba(255,249,245,.94);color:#2b2226;border-radius:18px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.3);backdrop-filter:blur(6px)}
+.lw-tour-card h3{font-family:'Playfair Display',serif;font-size:1.15rem;margin:0 0 4px;color:#8e2f4c}
+.lw-tour-card p{margin:0 0 8px;font-size:.86rem;line-height:1.5}
+.lw-tour-card a{font-weight:600;color:#8e2f4c;font-size:.85rem}
+.lw-tour-card .step{font-size:.72rem;letter-spacing:1px;text-transform:uppercase;color:#7a5a64;font-weight:600}
+.lw-tour-hint{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:4;background:rgba(43,34,38,.7);color:#fff;font-size:.8rem;padding:7px 14px;border-radius:999px;pointer-events:none;white-space:nowrap;transition:opacity .6s}
+.lw-tour-hint.off{opacity:0}
+.lw-tour-tools{position:absolute;top:12px;right:12px;z-index:4;display:flex;flex-direction:column;gap:8px}
+.lw-tour-tools button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,249,245,.92);color:#2b2226;font-size:1rem;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.lw-tour-tools button:hover{background:#fff}
+.lw-tour-tools button[aria-pressed=true]{background:#8e2f4c;color:#fff}
+/* Panel lateral: mini mapa + zonas */
+.lw-tour-side{display:flex;flex-direction:column;gap:14px}
+.lw-map{background:rgba(255,255,255,.06);border:1px solid rgba(255,183,197,.25);border-radius:20px;padding:14px;text-align:center}
+.lw-map h3,.lw-zones h3{font:600 .78rem Poppins,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#ffb7c5;margin:0 0 10px;text-align:left}
+.lw-map svg{width:100%;max-width:200px;height:auto}
+.lw-zones{background:rgba(255,255,255,.06);border:1px solid rgba(255,183,197,.25);border-radius:20px;padding:14px;flex:1}
+.lw-zones ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.lw-zones button{width:100%;display:flex;align-items:center;gap:10px;min-height:42px;padding:6px 12px;border-radius:12px;border:1px solid transparent;background:transparent;color:#fff;font:500 .86rem Poppins,sans-serif;text-align:left;cursor:pointer}
+.lw-zones button:hover{background:rgba(255,183,197,.12)}
+.lw-zones button[aria-current=true]{background:#ffb7c5;color:#2b2226;font-weight:600}
+.lw-zones .ic{width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,183,197,.2);flex:0 0 26px;font-size:.8rem}
+.lw-zones button[aria-current=true] .ic{background:#fff}
+/* Puntos interactivos dentro del 360° */
+.lw-hs{width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#ffb7c5;border:3px solid #fff;box-shadow:0 0 0 0 rgba(255,183,197,.7),0 6px 16px rgba(0,0,0,.35);cursor:pointer;display:flex;align-items:center;justify-content:center;color:#8e2f4c;font-size:14px;animation:lwPulse 2.2s infinite}
+.lw-hs span.tip{position:absolute;bottom:42px;left:50%;transform:translateX(-50%);background:#fff9f5;color:#2b2226;font:600 12.5px Poppins,sans-serif;padding:6px 12px;border-radius:10px;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.3);opacity:0;visibility:hidden;transition:opacity .2s}
+.lw-hs:hover span.tip{opacity:1;visibility:visible}
+@keyframes lwPulse{0%{box-shadow:0 0 0 0 rgba(255,183,197,.7),0 6px 16px rgba(0,0,0,.35)}70%{box-shadow:0 0 0 14px rgba(255,183,197,0),0 6px 16px rgba(0,0,0,.35)}100%{box-shadow:0 0 0 0 rgba(255,183,197,0),0 6px 16px rgba(0,0,0,.35)}}
+.lw-tour-desc{margin-top:18px;background:rgba(255,255,255,.05);border-radius:16px;padding:12px 16px;color:#eadde1}
+.lw-tour-desc summary{cursor:pointer;font-weight:600;color:#ffb7c5;min-height:32px;display:flex;align-items:center}
+.lw-tour-desc ul{margin:10px 0 4px 18px;line-height:1.7}
+.lw-tour-note{font-size:.78rem;color:#cdb8bf;margin-top:10px}
+/* Ajustes del visor Pannellum */
+.lw-tour .pnlm-container{background:#111}
+.lw-tour .pnlm-load-box{background:rgba(43,34,38,.85);border-radius:14px}
+.lw-tour .pnlm-about-msg{display:none!important}
+.lw-tour .pnlm-controls-container{display:none}
+html.a11y-motion .lw-hs,.lw-tour .reduce .lw-hs{animation:none}
+@media (prefers-reduced-motion:reduce){.lw-hs{animation:none}}
+html.a11y-contrast .lw-tour{background:#000}
+@media (max-width:900px){.lw-tour-stage{grid-template-columns:1fr}.lw-tour-side{display:grid;grid-template-columns:1fr;gap:12px}.lw-map{display:none}.lw-zones ul{flex-direction:row;overflow-x:auto;padding-bottom:4px}.lw-zones button{white-space:nowrap;width:auto}.lw-tour-box{min-height:62vh}.lw-tour-card{left:10px;right:10px;bottom:10px;max-width:none}}
+.lw-tour-start[hidden],.lw-tour-card[hidden]{display:none!important}

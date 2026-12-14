@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería | Lana Wonka</title>
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <!-- Fuentes e Íconos -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="extras.css">
+    <link rel="stylesheet" href="tour360.css">
+<meta name="description" content="Galería de uñas, pestañas y cabello"></head>
+<body class="subpage">
+<header class="header" id="mainHeader">
+        <div class="logo-container"><a href="index.html" aria-label="Lana Wonka, ir al inicio"><img src="img/logo.webp" alt="Lana Wonka Logo" class="logo-img logo-animated"></a></div>
+        <nav class="nav-menu" aria-label="Principal"><a href="index.html">Inicio</a><a href="servicios.html">Servicios</a><a href="probador-nail-art.html">Probador Nail Art</a><a href="galeria.html" class="active" aria-current="page">Galería</a><a href="precios.html">Precios</a><a href="experiencias.html">Experiencias</a><a href="contacto.html">Contacto</a></nav>
+        <div class="header-right"><a href="contacto.html" class="btn-primary">Reservar Cita</a>
+            <button class="icon-btn" type="button" aria-label="Abrir asistente virtual" onclick="var f=document.getElementById('lwChatFab');if(f)f.click()"><i class="fa-regular fa-comment-dots"></i></button></div>
+    </header>
+<main id="contenido" tabindex="-1">
+<section class="lw-pagehero" aria-label="Encabezado de página"><h1>Galería</h1><p>Nuestros trabajos y un recorrido virtual 360° por el salón.</p></section><section id="galeria" class="section galeria-section">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-label">GALERÍA</span>
+                <h2 class="serif-title">Nuestros Trabajos</h2>
+            </div>
+
+            <!-- Colección de Uñas -->
+            <div class="galeria-block">
+                <div class="block-header">
+                    <h3><span class="pink-line">|</span> Colección de Uñas <span class="sub-badge">NAIL ART & TENDENCIAS</span></h3>
+                    <div class="arrow-btns">
+                        <button onclick="scrollGrid('gridUnias', -300)">&lt;</button>
+                        <button onclick="scrollGrid('gridUnias', 300)">&gt;</button>
+                    </div>
+                </div>
+                <div class="cards-scroll-wrapper" id="gridUnias">
+                    <div class="galeria-card">
+                        <div class="card-img-box"><img src="img/unias1.webp" alt="Black Stiletto"><span class="top-tag">Nail Art Avant-Garde</span></div>
+                        <div class="card-body">
+                            <h4>Black Stiletto 3D Glow <span class="price">$420</span></h4>
+                            <p>Relieve texturizado con microesculturas de ojos neón en base mate y brillo localizado.</p>
+                            <span class="chip-tech">Diseño exclusivo</span>
+                        </div>
+                    </div>
+                    <div class="galeria-card">
+                        <div class="card-img-box"><img src="img/unias2.webp" alt="Chrome Silver"><span class="top-tag">Lana Wonka Original</span></div>
+                        <div class="card-body">
+                            <h4>Chrome Silver & Pedrería <span class="price">$300</span></h4>
+                            <p>Esmaltado en gel con acabado cromo plateado, remolinos fucsia y perlas encapsuladas.</p>
+                            <span class="chip-tech">Base Rubber</span>
+                        </div>
+                    </div>
+                    <div class="galeria-card">
+                        <div class="card-img-box"><img src="img/unias3.webp" alt="Efecto Gel Rosa"><span class="top-tag">Rubber & Fucsia VIP</span></div>
+                        <div class="card-body">
+                            <h4>Efecto Gel Rosa & Aros <span class="price">$350</span></h4>
+                            <p>Uña esculpida con base rubber reforzada, remolinos fucsia vibrante y aro dorado.</p>
+                            <span class="chip-tech">Gelish $100</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Diseños de Pestañas & Mirada -->
+            <div class="galeria-block">
+                <div class="block-header">
+                    <h3><span class="pink-line">|</span> Diseños de Pestañas & Mirada <span class="sub-badge">1D A 6D & VOLÚMENES</span></h3>
+                    <div class="arrow-btns">
+                        <button onclick="scrollGrid('gridPestanas', -300)">&lt;</button>
+                        <button onclick="scrollGrid('gridPestanas', 300)">&gt;</button>
+                    </div>
+                </div>
+                <div class="cards-scroll-wrapper" id="gridPestanas">
+                    <div class="galeria-card">
+                        <div class="card-img-box"><img src="img/pestanas1.webp" alt="Efecto Mojado"><span class="top-tag">Tendencia #1</span></div>
+                        <div class="card-body">
+                            <h4>Efecto Mojado / Clásica <span class="price">$500 - $600</span></h4>
+                            <p>Efecto húmedo brillante y espigado que resalta la mirada con elegancia natural sin saturar el párpado.</p>
+                            <div class="mini-prices"><span>Clásica: $500</span><span>Rímel: $550</span><span>2D/3D: $550</span></div>
+                        </div>
+                    </div>
+                    <div class="galeria-card">
+                        <div class="card-img-box"><img src="img/pestanas2.webp" alt="Híbridas"><span class="top-tag">Kim K Look</span></div>
+                        <div class="card-body">
+                            <h4>Híbridas, Wispy & Americano <span class="price">$700 - $800</span></h4>
+                            <p>Mezcla de técnicas clásicas con espigas de volumen que otorgan textura esponjosa y mirada rasgada.</p>
+                            <div class="mini-prices"><span>Híbridas: $700</span><span>Wispy: $750</span><span>Vol. Americano: $800</span></div>
+                        </div>
+                    </div>
+                    <div class="galeria-card text-list-card">
+                        <span class="mini-badge-pink">Cejas & Lifting</span>
+                        <h4>Tratamientos Cejas & Mirada</h4>
+                        <ul class="simple-price-list">
+                            <li><span>Rizado de pestañas</span> <strong>$250</strong></li>
+                            <li><span>Planchado de cejas</span> <strong>$150</strong></li>
+                            <li><span>Henna en cejas</span> <strong>$200</strong></li>
+                            <li><span>Depilación con cera</span> <strong>$100</strong></li>
+                        </ul>
+                        <a href="contacto.html" class="btn-soft-pink">Agendar Tratamiento</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Estilismo, Cabello y Faciales -->
+            <div class="galeria-block">
+                <div class="block-header">
+                    <h3><span class="pink-line">|</span> Estilismo, Cabello y Faciales <span class="sub-badge">ALISADOS • TRENZAS • SPA</span></h3>
+                    <div class="arrow-btns">
+                        <button onclick="scrollGrid('gridCabello', -300)">&lt;</button>
+                        <button onclick="scrollGrid('gridCabello', 300)">&gt;</button>
+                    </div>
+                </div>
+                <div class="cards-scroll-wrapper" id="gridCabello">
+                    <div class="galeria-card">
+                        <div class="card-img-box"><img src="img/alisado.webp" alt="Alisado Keratina"><span class="top-tag">Alisado 77 Keratina</span></div>
+                        <div class="card-body">
+                            <h4>Alisado 77 Keratina <span class="price">$1,300 - $2,100</span></h4>
+                            <p>Tratamiento intensivo antifrizz y reconstrucción capilar según el largo de tu cabello.</p>
+                            <div class="mini-prices">
+                                <span>Corto: $1,300</span>
+                                <span>Medio: $1,600</span>
+                                <span>Largo: $1,800</span>
+                                <span>Extra Largo: $2,100</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="galeria-card">
+                        <div class="card-img-box"><img src="img/peinado.webp" alt="Peinados y Trenzado"><span class="top-tag">Texturas & Ondas</span></div>
+                        <div class="card-body">
+                            <h4>Peinados & Trenzado Fashion <span class="price">desde $250</span></h4>
+                            <p>Peinados creativos, trenzas combinadas con ondas playeras y toques de color fantasía.</p>
+                            <span class="chip-tech">&scissors; Corte: $180 • Peinado: $250+</span>
+                        </div>
+                    </div>
+                    <div class="galeria-card">
+                        <div class="card-img-box"><img src="img/trenzas.webp" alt="Trenzas Africanas"><span class="top-tag">Trenzas Africanas</span></div>
+                        <div class="card-body">
+                            <h4>Trenzas Africanas Profesionales <span class="price">desde $1,000</span></h4>
+                            <p>Especialistas en trenzado firme, pulido e indoloro con kanekalon o cabello natural de máxima resistencia.</p>
+                            <span class="chip-tech">Depende del largo</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section><section id="tour360" class="lw-tour" aria-labelledby="lwTourT">
+        <div class="lw-tour-in">
+            <div class="lw-tour-head">
+                <div>
+                    <span class="lbl">Viaje virtual 360°</span>
+                    <h2 id="lwTourT">Entra al salón <em>sin salir de casa</em></h2>
+                    <p>Mira a tu alrededor, recorre cada zona y toca los puntos rosas para descubrir qué hacemos en cada rincón de Lana Wonka.</p>
+                </div>
+                <div class="lw-tour-actions">
+                    <button type="button" class="lw-tbtn main" id="lwTourGuide" aria-pressed="false"><span aria-hidden="true">▶</span> <span class="t">Visita guiada</span></button>
+                    <a class="lw-tbtn" href="contacto.html">Reservar mi cita</a>
+                </div>
+            </div>
+            <div class="lw-tour-stage">
+                <div class="lw-tour-box" id="lwTourBox" style="background-image:url('img/salon-360.webp')">
+                    <div id="lwPano" role="application" aria-roledescription="recorrido 360°" aria-label="Recorrido virtual 360° del salón Lana Wonka. Arrastra o usa las flechas para mirar alrededor, + y − para acercar, y las teclas 1 a 8 para ir a cada zona."></div>
+                    <div class="lw-tour-start" id="lwTourStart"><p>Recorrido 360° del salón</p><button type="button" class="lw-tbtn main" id="lwTourStartBtn">Iniciar recorrido</button></div>
+                    <span class="lw-tour-hint" id="lwTourHint" aria-hidden="true">👆 Arrastra para mirar alrededor</span>
+                    <div class="lw-tour-tools">
+                        <button type="button" id="lwZoomIn" aria-label="Acercar">＋</button>
+                        <button type="button" id="lwZoomOut" aria-label="Alejar">－</button>
+                        <button type="button" id="lwFull" aria-label="Pantalla completa" aria-pressed="false"><i class="fa-solid fa-expand" aria-hidden="true"></i></button>
+                    </div>
+                    <div class="lw-tour-card" id="lwTourCard" hidden></div>
+                </div>
+                <div class="lw-tour-side">
+                    <div class="lw-map">
+                        <h3>Dónde estás</h3>
+                        <svg viewBox="0 0 200 200" role="img" aria-label="Mini mapa del salón: muestra hacia dónde estás mirando">
+                            <rect x="14" y="14" width="172" height="172" rx="18" fill="rgba(255,183,197,.08)" stroke="#ffb7c5" stroke-width="2"/>
+                            <g id="lwMapCone"><path d="M100 100 L76 38 A66 66 0 0 1 124 38 Z" fill="rgba(255,183,197,.35)"/></g>
+                            <circle cx="134.0" cy="158.9" r="5" fill="#ffb7c5" stroke="#fff" stroke-width="1.5"/><circle cx="167.7" cy="105.9" r="5" fill="#ffb7c5" stroke="#fff" stroke-width="1.5"/><circle cx="134.0" cy="41.1" r="5" fill="#ffb7c5" stroke="#fff" stroke-width="1.5"/><circle cx="102.4" cy="32.0" r="5" fill="#ffb7c5" stroke="#fff" stroke-width="1.5"/><circle cx="54.5" cy="49.5" r="5" fill="#ffb7c5" stroke="#fff" stroke-width="1.5"/><circle cx="37.0" cy="74.5" r="5" fill="#ffb7c5" stroke="#fff" stroke-width="1.5"/><circle cx="49.5" cy="145.5" r="5" fill="#ffb7c5" stroke="#fff" stroke-width="1.5"/><circle cx="85.9" cy="166.5" r="5" fill="#ffb7c5" stroke="#fff" stroke-width="1.5"/>
+                            <circle cx="100" cy="100" r="8" fill="#fff"/><circle cx="100" cy="100" r="4" fill="#8e2f4c"/>
+                        </svg>
+                    </div>
+                    <nav class="lw-zones" aria-label="Zonas del salón">
+                        <h3>Zonas</h3>
+                        <ul><li><button type="button" data-zone="0" aria-current="false"><span class="ic" aria-hidden="true">🚪</span>Entrada</button></li><li><button type="button" data-zone="1" aria-current="false"><span class="ic" aria-hidden="true">📺</span>Sala de espera y menú</button></li><li><button type="button" data-zone="2" aria-current="false"><span class="ic" aria-hidden="true">💅</span>Estación de uñas</button></li><li><button type="button" data-zone="3" aria-current="false"><span class="ic" aria-hidden="true">✨</span>Arco de neón</button></li><li><button type="button" data-zone="4" aria-current="false"><span class="ic" aria-hidden="true">🪞</span>Tocador: cabello y maquillaje</button></li><li><button type="button" data-zone="5" aria-current="false"><span class="ic" aria-hidden="true">👁️</span>Pestañas y faciales</button></li><li><button type="button" data-zone="6" aria-current="false"><span class="ic" aria-hidden="true">🎨</span>Carrito de esmaltes</button></li><li><button type="button" data-zone="7" aria-current="false"><span class="ic" aria-hidden="true">🛍️</span>Vitrina de productos</button></li></ul>
+                    </nav>
+                </div>
+            </div>
+            <details class="lw-tour-desc"><summary>Leer la descripción del salón (sin 360°)</summary><ul><li><strong>Entrada:</strong> puerta blanca con ventanales y un pequeño recibidor con planta.</li><li><strong>Sala de espera y menú:</strong> pared rosa con televisión y el menú de servicios.</li><li><strong>Estación de uñas:</strong> mesa de manicura de mármol blanco con cojín rosa y sillas en forma de corazón.</li><li><strong>Arco de neón:</strong> repisa en forma de arco con luz rosa y productos del salón.</li><li><strong>Tocador:</strong> espejo iluminado con silla rosa para cabello y maquillaje.</li><li><strong>Pestañas y faciales:</strong> cama acolchada rosa con almohada de cuello y lámpara de trabajo.</li><li><strong>Carrito de esmaltes:</strong> carrito rosa con esmaltes y lámpara UV/LED.</li><li><strong>Vitrina de productos:</strong> vitrina blanca con productos de cuidado y accesorios.</li></ul></details>
+            <p class="lw-tour-note">Panorámica 360° del salón Lana Wonka en Iztacalco, CDMX. En celular puedes usar pantalla completa para verlo mejor.</p>
+            <p id="lwTourLive" class="sr-only" role="status" aria-live="polite"></p>
+        </div>
+    </section>
+</main>
+<!-- 10. FOOTER CON REDES SOCIALES OFICIALES -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-info">
+                <img src="img/logo.webp" alt="Lana Wonka" class="footer-logo">
+                <p>Salón de Uñas, Pestañas y Estética Femenina en CDMX.</p>
+                <p><i class="fa-solid fa-location-dot"></i> Av. Té, Bramadero, Ramos Millán, Iztacalco, CDMX</p>
+                <p><i class="fa-regular fa-clock"></i> Martes a Sábado de 11:00 a.m. a 7:00 p.m.</p>
+            </div>
+            
+            <div class="footer-support">
+                <h3><i class="fa-solid fa-headset"></i> Asistencia Telefónica</h3>
+                <p class="phone-number">+52 56 3092 6271</p>
+                <a href="https://api.whatsapp.com/send?phone=525630926271&text=Hola%20Lana%20Wonka,%20quisiera%20agendar%20una%20cita" target="_blank" class="btn-whatsapp">
+                    <i class="fa-brands fa-whatsapp"></i> Reservar por WhatsApp
+                </a>
+                <div class="social-links-direct">
+                    <h4>Síguenos en Redes:</h4>
+                    <div class="social-buttons">
+                        <a href="https://www.facebook.com/people/Lana-Nails/61576335765783/?ref=PROFILE_EDIT_xav_ig_profile_page_web#" target="_blank" class="social-icon fb">
+                            <i class="fa-brands fa-facebook-f"></i> lana nails
+                        </a>
+                        <a href="https://www.instagram.com/lana_wonka" target="_blank" class="social-icon ig">
+                            <i class="fa-brands fa-instagram"></i> @Lana Wonka
+                        </a>
+                        <a href="https://www.tiktok.com/@lana_wonka" target="_blank" class="social-icon tt">
+                            <i class="fa-brands fa-tiktok"></i> @Lana Wonka
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <nav class="footer-extra" aria-label="Información del sitio"><a href="mapa-del-sitio.html">Mapa del sitio</a><a href="accesibilidad.html">Accesibilidad e inclusión</a><a href="artivive.html">Artivive</a><a href="ar-probador.html">Probador AR</a><a href="ar-3d.html">Helado 3D</a><a href="sostenibilidad.html">Sitio sostenible</a></nav>
+            <p>&copy; 2026 Lana Wonka. Proyecto de Diseño de Interfaces de Usuario - UPIICSA IPN.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+<script src="extras.js"></script>
+<script src="tour360.js"></script>
+</body>
+</html>
